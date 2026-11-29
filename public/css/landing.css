@@ -1,0 +1,150 @@
+/*
+estilos de la landing
+Prefijo "im-" = clases propias (no son de Bootstrap).
+Orden del archivo: variables, base, utilidades compartidas,
+topbar, navbar, hero, accesos rápidos, footer, accesibilidad.
+*/
+
+
+/* VARIABLES */
+:root {
+    --im-dark:   #1f2937;   /* fondos principales */
+    --im-darker: #161d28;   /* topbar, navbar y footer */
+    --im-yellow: #ffc107;   /* amarillo de seguridad industrial (= Bootstrap warning) */
+    --im-steel:  #6b7685;   /* texto secundario */
+    --im-light:  #f4f5f7;   /* fondos claros alternos */
+
+    /* Tipografía (sacada de welcome) */
+    --bs-font-sans-serif: "Instrument Sans", system-ui, -apple-system,
+        "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/*BASE */
+html { scroll-behavior: smooth; }
+
+/* El navbar es sticky: al saltar a una sección, dejamos espacio arriba */
+header[id], section[id] { scroll-margin-top: 80px; }
+
+/* UTILIDADES COMPARTIDAS */
+.im-section      { padding: 4.5rem 0; }
+.im-section-alt  { background: var(--im-light); }
+
+.im-title {
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: .5rem;
+}
+.im-title::after {          /* barra amarilla bajo el título */
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin: .75rem auto 0;
+    background: var(--im-yellow);
+    border-radius: 2px;
+}
+.im-subtitle {
+    text-align: center;
+    color: var(--im-steel);
+    max-width: 60ch;
+    margin: 0 auto 2.5rem;
+}
+
+/* TOPBAR */
+.im-topbar {
+    background: var(--im-darker);
+    color: rgba(255, 255, 255, .7);
+    font-size: .85rem;
+}
+.im-topbar a { color: inherit; text-decoration: none; }
+.im-topbar a:hover { color: var(--im-yellow); }
+
+/*NAVBAR */
+.navbar.im-navbar {
+    background: var(--im-dark);
+    --bs-navbar-hover-color:  var(--im-yellow);
+    --bs-navbar-active-color: var(--im-yellow);
+    border-bottom: 3px solid var(--im-yellow);
+}
+.im-navbar .navbar-brand { font-size: 1.25rem; letter-spacing: .2px; }
+
+/*HERO (carrusel)*/
+.im-hero .carousel-indicators { margin-bottom: 5.5rem; } /* sube los puntos sobre los accesos */
+
+.im-hero-slide {
+    min-height: 82vh;
+    padding: 6rem 0 8rem;
+    color: #fff;
+    background-color: var(--im-dark);          /* respaldo si falta la foto */
+    background-image:
+        linear-gradient(90deg, rgba(22,29,40,.92) 0%, rgba(22,29,40,.65) 55%, rgba(22,29,40,.35) 100%),
+        var(--im-img);                         /* la foto se pasa desde el HTML */
+    background-size: cover;
+    background-position: center;
+}
+.im-hero-slide h1,
+.im-hero-slide .h1 {
+    font-weight: 700;
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    line-height: 1.1;
+    max-width: 18ch;
+}
+.im-hero-slide .lead { max-width: 56ch; color: rgba(255,255,255,.85); }
+.im-hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .35rem .85rem;
+    border-left: 4px solid var(--im-yellow);
+    background: rgba(255,255,255,.08);
+    font-weight: 500;
+}
+
+/*ACCESOS RÁPIDOS (mosaicos que se montan sobre el hero)  */
+.im-accesos {
+    position: relative;
+    z-index: 3;
+    margin-top: -4.5rem;
+    padding-bottom: 1rem;
+}
+.im-acceso {
+    border-top: 4px solid var(--im-yellow) !important;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.im-acceso:hover { transform: translateY(-4px); box-shadow: 0 .75rem 1.5rem rgba(0,0,0,.15) !important; }
+.im-acceso .bi   { color: var(--im-dark); }
+
+/*FOOTER */
+.im-footer { background: var(--im-darker); color: rgba(255,255,255,.65); }
+.im-footer a { color: inherit; text-decoration: none; }
+.im-footer a:hover { color: var(--im-yellow); }
+.im-footer h2 { color: #fff; margin-bottom: 1rem; }
+.im-footer .im-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+}
+.im-footer .im-social a:hover { border-color: var(--im-yellow); }
+.im-footer-bottom { border-top: 1px solid rgba(255,255,255,.12); font-size: .875rem; }
+
+/*ACCESIBILIDAD */
+a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--im-yellow);
+    outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .im-acceso { transition: none; }
+}
+/* Flechas del carrusel más al borde para no tapar el texto */
+.im-hero .carousel-control-prev,
+.im-hero .carousel-control-next { width: 4%; }
+
+@media (max-width: 1199.98px) {
+    .im-hero .carousel-control-prev,
+    .im-hero .carousel-control-next { display: none; }
+}
