@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LandingController;
 use App\Http\Controllers\MaquinariaController;
 use App\Http\Controllers\OrdenTrabajoController;
 use App\Http\Controllers\PagoController;
@@ -9,9 +10,7 @@ use App\Http\Controllers\PaqueteController;
 use App\Http\Controllers\ServicioController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('landing');
-});
+Route::get('/', [LandingController::class, 'index'])->name('landing'); //
 
 // ESTA PARTE ES PARA: el panel administrativo.
 // cuando exista el login, todo lo que está debajo se meterá
