@@ -2,14 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Servicio;
+use App\Models\Paquete;
+
 class LandingController extends Controller
 {
-    /**
-     * Página pública (landing).
-     * Se ampliará después para enviar a la vista los servicios y paquetes desde la base de datos con Eloquent.
-     */
     public function index()
     {
-        return view('landing.index');
+        $servicios = Servicio::all();
+        $paquetes = Paquete::all();
+
+        return view('landing.index', compact('servicios', 'paquetes'));
     }
 }
