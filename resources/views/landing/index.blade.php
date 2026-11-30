@@ -19,5 +19,8 @@
     {{-- JP --}}
     @includeIf('landing.testimonios')
     @includeIf('landing.contacto')
+    @include('landing.servicios')
+    @include('landing.paquetes')
+    @include('landing.experiencia')
 
 @endsection
