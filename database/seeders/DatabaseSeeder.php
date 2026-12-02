@@ -21,6 +21,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+         // Usuario administrador para entrar al panel
+            User::updateOrCreate(
+                ['email' => 'admin@maquinaria.com'],
+                ['name' => 'Administrador', 'password' => 'admin12345']
+            );
+
           $this->call([
             ClienteSeeder::class,
             ServicioSeeder::class,
