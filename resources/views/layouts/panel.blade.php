@@ -128,6 +128,13 @@
       <i class="bi bi-people me-1"></i>Clientes
     </a>
   </li>
+   <li class="nav-item">
+        <a class="nav-link {{ request()->routeIs('servicios.*') ? 'active' : '' }}"
+            href="{{ route('servicios.index') }}">
+            <i class="bi bi-tools me-1"></i>Servicios
+        </a>
+    </li>
+
   @auth
     <li class="nav-item">
       <form method="POST" action="{{ route('logout') }}" class="d-inline">
