@@ -8,13 +8,8 @@
     <meta name="description" content="@yield('description', 'Mantenimiento preventivo y correctivo de maquinaria industrial: diagnóstico de fallas, motores eléctricos, sistemas hidráulicos y neumáticos, lubricación y calibración.')">
     <link rel="icon" type="image/png" href="{{ asset('img/maquinaria-industrial-logo.png') }}">
 
-    {{-- Tipografía (la misma del welcome) --}}
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet">
-
-    {{-- Bootstrap 5 + íconos (al migrar a Vite solo se cambia aquí) --}}
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('vendor/bootstrap-icons/font/bootstrap-icons.min.css') }}" rel="stylesheet">
 
     {{-- Estilos propios (van después de Bootstrap para poder ajustarlo) --}}
     <link href="{{ asset('css/landing.css') }}" rel="stylesheet">
@@ -37,7 +32,7 @@
 
     @include('partials.public.footer')
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+   <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     {{-- Cada sección puede agregar su propio JS con @push('scripts') --}}
     @stack('scripts')
 </body>
