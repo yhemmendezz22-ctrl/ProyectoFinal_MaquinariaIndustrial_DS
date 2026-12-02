@@ -139,9 +139,6 @@
     </li>
   @endauth
 </ul>
-          <li class="nav-item">
-            <a class="nav-link {{ request()->routeIs('clientes.*') ? 'active' : '' }}" href="{{ route('clientes.index') }}">
-              <i class="bi bi-people me-1"></i>Clientes
             </a>
           </li>
         </ul>
