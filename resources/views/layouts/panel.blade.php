@@ -134,6 +134,11 @@
             <i class="bi bi-tools me-1"></i>Servicios
         </a>
     </li>
+     <li class="nav-item">
+    <a class="nav-link {{ request()->routeIs('maquinaria.*', 'clientes.maquinaria') ? 'active' : '' }}" href="{{ route('maquinaria.index') }}">
+      <i class="bi bi-people me-1"></i>Maquinaria
+    </a>
+  </li>
 
   @auth
     <li class="nav-item">
