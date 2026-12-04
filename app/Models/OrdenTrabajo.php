@@ -65,6 +65,6 @@ class OrdenTrabajo extends Model
     // Una orden incluye varios servicios (muchos a muchos)
     public function servicios()
     {
-        return $this->belongsToMany(Servicio::class, 'orden_servicio', 'orden_trabajo_id', 'servicio_id');
+         return $this->belongsToMany(Servicio::class, 'orden_servicio');
     }
 }

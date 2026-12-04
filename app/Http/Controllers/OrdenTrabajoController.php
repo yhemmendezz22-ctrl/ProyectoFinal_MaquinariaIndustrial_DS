@@ -168,18 +168,19 @@ class OrdenTrabajoController extends Controller
         return view('ordenes.historial', compact('maquinaria', 'ordenes'));
     }
 
-    public function destroy($id)
-    {
-        $orden = OrdenTrabajo::findOrFail($id);
+public function destroy($id)
+{
+    $orden = OrdenTrabajo::findOrFail($id);
 
-        // No se borra una orden que ya tiene pagos registrados
-        if ($orden->pagos()->exists()) {
-            return redirect()->route('ordenes.index')
-                ->withErrors(['No se puede eliminar la orden porque tiene pagos registrados.']);
-        }
-
-        $orden->delete();
-
-        return redirect()->route('ordenes.index')->with('status', 'Orden eliminada exitosamente');
+    if ($orden->pagos()->exists()) {
+        return redirect()->route('ordenes.index')
+            ->withErrors(['No se puede eliminar la orden porque tiene pagos registrados.']);
     }
+    
+    $orden->servicios()->detach();
+
+    $orden->delete();
+
+    return redirect()->route('ordenes.index')->with('status', 'Orden eliminada exitosamente');
+}
 }

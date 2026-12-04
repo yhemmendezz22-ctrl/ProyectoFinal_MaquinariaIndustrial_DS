@@ -144,6 +144,11 @@
     <i class="bi bi-box-seam me-1"></i>Paquetes
   </a>
 </li>
+<li class="nav-item">
+  <a class="nav-link {{ request()->routeIs('ordenes.*', 'maquinaria.historial') ? 'active' : '' }}" href="{{ route('ordenes.index') }}">
+    <i class="bi bi-clipboard-check me-1"></i>Ordenes
+  </a>
+</li>
 
   @auth
     <li class="nav-item">
