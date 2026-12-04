@@ -75,7 +75,7 @@
                   <span class="badge text-bg-dark">{{ $paquete->servicios->count() }} servicio(s)</span>
                 </td>
                 <td>{{ $paquete->duracion }} h / días</td>
-                <td class="fw-semibold">${{ number_format((float) $paquete->precio, 2) }}</td>
+                <td class="fw-semibold">L{{ number_format((float) $paquete->precio, 2) }}</td>
                 <td>
                   @if ($paquete->estado === 'Activo')
                     <span class="badge text-bg-success">Activo</span>
@@ -155,7 +155,7 @@
               <dd class="col-sm-8">{{ $paquete->descripcion }}</dd>
 
               <dt class="col-sm-4 text-muted">Precio</dt>
-              <dd class="col-sm-8 fw-semibold">${{ number_format((float) $paquete->precio, 2) }}</dd>
+              <dd class="col-sm-8 fw-semibold">L{{ number_format((float) $paquete->precio, 2) }}</dd>
 
               <dt class="col-sm-4 text-muted">Duración</dt>
               <dd class="col-sm-8">{{ $paquete->duracion }}</dd>
@@ -207,7 +207,7 @@
                 </div>
 
                 <div class="col-md-4">
-                  <label class="form-label fw-semibold">Precio *</label>
+                  <label class="form-label fw-semibold">Precio (L) *</label>
                   <input type="number" step="0.01" min="0" name="precio" class="form-control" value="{{ old('precio', $paquete->precio) }}" required>
                 </div>
 
