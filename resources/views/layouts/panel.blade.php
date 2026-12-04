@@ -139,6 +139,11 @@
       <i class="bi bi-people me-1"></i>Maquinaria
     </a>
   </li>
+  <li class="nav-item">
+  <a class="nav-link {{ request()->routeIs('paquetes.*') ? 'active' : '' }}" href="{{ route('paquetes.index') }}">
+    <i class="bi bi-box-seam me-1"></i>Paquetes
+  </a>
+</li>
 
   @auth
     <li class="nav-item">
