@@ -75,7 +75,7 @@
                   <span class="badge text-bg-dark">{{ $paquete->servicios->count() }} servicio(s)</span>
                 </td>
                 <td>{{ $paquete->duracion }} h / días</td>
-                <td class="fw-semibold">${{ number_format((float) $paquete->precio, 2) }}</td>
+                <td class="fw-semibold">L{{ number_format((float) $paquete->precio, 2) }}</td>
                 <td>
                   @if ($paquete->estado === 'Activo')
                     <span class="badge text-bg-success">Activo</span>
