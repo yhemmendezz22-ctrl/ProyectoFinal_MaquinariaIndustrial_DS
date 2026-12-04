@@ -24,6 +24,9 @@
                     <x-nav-link :href="route('maquinaria.index')" :active="request()->routeIs('maquinaria.*')">
                         {{ __('Maquinaria') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('paquetes.index')" :active="request()->routeIs('paquetes.*')">
+                        {{ __('Paquetes') }}
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -95,6 +98,9 @@
              </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('maquinaria.index')" :active="request()->routeIs('maquinaria.*')">
                 {{ __('Maquinaria') }}
+                <x-responsive-nav-link :href="route('paquetes.index')" :active="request()->routeIs('paquetes.*')">
+                {{ __('Paquetes') }}
+            </x-responsive-nav-link>
         </div>
     </div>
 
