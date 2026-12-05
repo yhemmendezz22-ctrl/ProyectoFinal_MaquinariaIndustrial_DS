@@ -28,8 +28,11 @@
                         {{ __('Paquetes') }}
                     </x-nav-link>
                     <x-nav-link :href="route('ordenes.index')" :active="request()->routeIs('ordenes.*', 'maquinaria.historial')">
-                    {{ __('Órdenes') }}
-                    </x-nav-link>                    
+                        {{ __('Órdenes') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('pagos.index')" :active="request()->routeIs('pagos.*')">
+                        {{ __('Pagos') }}
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -98,15 +101,18 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('servicios.index')" :active="request()->routeIs('servicios.*')">
                 {{ __('Servicios') }}
-             </x-responsive-nav-link>
+            </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('maquinaria.index')" :active="request()->routeIs('maquinaria.*')">
                 {{ __('Maquinaria') }}
                 <x-responsive-nav-link :href="route('paquetes.index')" :active="request()->routeIs('paquetes.*')">
-                {{ __('Paquetes') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('ordenes.index')" :active="request()->routeIs('ordenes.*', 'maquinaria.historial')">
-                {{ __('Órdenes') }}
-            </x-responsive-nav-link>
+                    {{ __('Paquetes') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('ordenes.index')" :active="request()->routeIs('ordenes.*', 'maquinaria.historial')">
+                    {{ __('Órdenes') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('pagos.index')" :active="request()->routeIs('pagos.*')">
+                    {{ __('Pagos') }}
+                </x-responsive-nav-link>
         </div>
     </div>
 
